@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mapa interactivo</title>
+<!-- Librería Leaflet -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css">
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+}
+header {
+background-color: #222;
+color: white;
+text-align: center;
+padding: 20px;
+}
+.descripcion {
+padding: 20px;
+background-color: #f2f2f2;
+}
+#mapa {
+width: 100%;
+height: 600px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Mapa de salas de música de Zaragoza</h1>
+<p>
+Versión 0 — Datos escritos directamente en el HTML
+</p>
+</header>
+<section class="descripcion">
+<p>
+Esta página muestra varias ubicaciones sobre un mapa interactivo
+utilizando la librería Leaflet.
+</p>
+</section>
+<div id="mapa"></div>
+<!-- Librería Leaflet -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+// Creación del mapa
+const mapa = L.map('mapa').setView(
+[41.6488, -0.8891],
+13
+);
+// Mapa base
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution: 'OpenStreetMap'
+}
+).addTo(mapa);
+// Lista de ubicaciones
+const lugares = [
+{
+nombre: "Sala López",
+direccion: "Calle Sixto Celorrio",
+latitud: 41.6576,
+longitud: -0.8817
+},
+{
+nombre: "Las Armas",
+direccion: "Plaza Mariano de Cavia",
+latitud: 41.6544,
+longitud: -0.8848
+},
+{
+nombre: "Rock & Blues Café",
+direccion: "Calle Cuatro de Agosto",
+latitud: 41.6533,
+longitud: -0.8796
+},
+{
+nombre: "La Casa del Loco",
+direccion: "Calle Mayor",
+latitud: 41.6537,
+longitud: -0.8742
+},
+{
+nombre: "Oasis Club Teatro",
+direccion: "Calle Basilio Boggiero",
+latitud: 41.6540,
+longitud: -0.8865
+},
+{
+nombre: "Sala Z",
+direccion: "Calle Latassa",
+latitud: 41.6415,
+longitud: -0.9001
+},
+{
+nombre: "Teatro de las Esquinas",
+direccion: "Vía Universitas",
+latitud: 41.6472,
+longitud: -0.9098
+},
+{
+nombre: "Centro Cívico Delicias",
+direccion: "Avenida de Navarra",
+latitud: 41.6511,
+longitud: -0.9072
+},
+{
+nombre: "Auditorio de Zaragoza",
+direccion: "Calle Eduardo Ibarra",
+latitud: 41.6361,
+longitud: -0.9039
+},
+{
+nombre: "Pabellón Príncipe Felipe",
+direccion: "Avenida Cesáreo Alierta",
+latitud: 41.6384,
+longitud: -0.8646
+}
+];
+// Añadir marcadores
+lugares.forEach(function(lugar) {
+L.marker(
+[lugar.latitud, lugar.longitud]
+)
+.addTo(mapa)
+.bindPopup(
+"<strong>" +
+lugar.nombre +
+"</strong><br>" +
+lugar.direccion
+);
+});
+</script>
+</body>
+</html>
